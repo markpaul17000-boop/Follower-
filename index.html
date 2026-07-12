@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Follow Button ❤️</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f5e6f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+#game{
+    width:90%;
+    max-width:700px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#d63384;
+}
+
+#text{
+    font-size:20px;
+    line-height:1.6;
+    margin:25px 0;
+    white-space:pre-line;
+}
+
+button{
+    display:block;
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    background:#d63384;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#b81f6d;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<h1>💖 The Follow Button 💖</h1>
+
+<div id="text"></div>
+
+<div id="choices"></div>
+
+</div>
+
+<script>
+
+const story={
+
+start:{
+text:`Hi ❤️
+
+This isn't a game about proving who's right.
+
+It's simply a story about choices.
+
+Press Begin.`,
+choices:[
+["Begin 🌸","past"]
+]
+},
+
+past:{
+text:`2019...
+
+Back then I followed random accounts because everyone said it helped gain followers.
+
+To me...
+
+they were simply numbers.
+
+Nothing more.`,
+choices:[
+["Continue","meet"]
+]
+},
+
+meet:{
+text:`Years later...
+
+I met someone amazing.
+
+Someone who slowly became my favourite person.
+
+Someone I never wanted to lose. ❤️`,
+choices:[
+["Continue","question"]
+]
+},
+
+question:{
+text:`One day she asked...
+
+"Why do you still follow random girls?"`,
+choices:[
+["Explain Yourself","defend"],
+["Listen First ❤️","listen"]
+]
+},
+
+defend:{
+text:`I said...
+
+"They're old follows."
+
+"I forgot they were there."
+
+Everything I said was true.
+
+But...
+
+I noticed something.
+
+I was explaining...
+
+without first understanding why she felt hurt.`,
+choices:[
+["Keep Explaining","ending1"],
+["Maybe I should listen","listen"]
+]
+},
+
+listen:{
+text:`So I stopped talking.
+
+I listened.
+
+I realised...
+
+This wasn't about Instagram.
+
+It wasn't about followers.
+
+It wasn't even about those strangers.
+
+It was about wanting to feel important.
+
+Wanting reassurance.
+
+Wanting to know she came first.`,
+choices:[
+["I Understand ❤️","choice"]
+]
+},
+
+choice:{
+text:`Now there's only one decision left...`,
+choices:[
+["Keep Defending Myself","ending1"],
+["Choose Us 💖","trueEnding"]
+]
+},
+
+ending1:{
+text:`🌧 Ending
+
+Sometimes...
+
+being understood matters more than winning an argument.
+
+Restart?`,
+choices:[
+["Play Again","start"]
+]
+},
+
+trueEnding:{
+text:`💖 True Ending
+
+I can't change who I was in 2019.
+
+But I can choose who I want to be today.
+
+If something from my past hurts the person I love today...
+
+then she's more important than those old habits.
+
+I made this little story because I wanted you to understand my heart.
+
+Not to prove I was right...
+
+but to show that I understand why it hurt you.
+
+And if I had to make one choice...
+
+I'd choose you.
+
+Every single time. ❤️`,
+choices:[
+["Restart ❤️","start"]
+]
+}
+
+};
+
+function show(scene){
+
+document.getElementById("text").innerText=story[scene].text;
+
+const choices=document.getElementById("choices");
+
+choices.innerHTML="";
+
+story[scene].choices.forEach(function(choice){
+
+const btn=document.createElement("button");
+
+btn.innerText=choice[0];
+
+btn.onclick=function(){
+
+show(choice[1]);
+
+};
+
+choices.appendChild(btn);
+
+});
+
+}
+
+show("start");
+
+</script>
+
+</body>
+</html>
